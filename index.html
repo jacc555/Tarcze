@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moje Tarcze</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0b7a68">
 <style>
 :root{--bg:#eef2f1;--fg:#13201e;--card:#fff;--line:#c9d4d1;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1716;--fg:#e6eeec;--card:#182220;--line:#2e3d3a;color-scheme:dark}}
@@ -35,6 +38,7 @@ dialog button{font:inherit;width:100%;padding:12px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 const REPO='jacc555/Tarcze';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 const $=id=>document.getElementById(id);
 const base=n=>n.replace(/\.[^.]+$/,'').toLowerCase();
 function show(name,url){
